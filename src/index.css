@@ -1,0 +1,149 @@
+/* ── CSS Variables ── */
+:root {
+  --navy:      #0a1628;
+  --navy-mid:  #122040;
+  --navy-light:#1e3560;
+  --gold:      #c9973a;
+  --gold-light:#e8b96a;
+  --cream:     #f5ede0;
+  --cream-dark:#e8d9c5;
+  --white:     #ffffff;
+  --text-body: #ccd6e8;
+  --text-muted:#8899bb;
+  --teal:      #2a9d8f;
+  --teal-light:#3dc9b8;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'DM Mono', monospace;
+  --radius:    12px;
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--navy);
+  color: var(--text-body);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; border: none; outline: none; font-family: inherit; }
+ul, ol { list-style: none; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--navy-light); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* ── Selection ── */
+::selection { background: var(--gold); color: var(--navy); }
+
+/* ── Page wrapper ── */
+.page-wrapper {
+  min-height: 100vh;
+  padding-top: 80px;
+}
+
+/* ── Section helpers ── */
+.section { padding: 80px 0; }
+.section-sm { padding: 50px 0; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+.container-wide { max-width: 1300px; margin: 0 auto; padding: 0 32px; }
+
+/* ── Section Label ── */
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+/* ── Section Title ── */
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 600;
+  color: var(--cream);
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.section-title em { font-style: italic; color: var(--gold-light); }
+
+/* ── Divider ── */
+.gold-divider {
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  margin: 20px 0 40px;
+}
+
+/* ── Buttons ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: var(--gold);
+  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border-radius: 4px;
+  transition: var(--transition);
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,151,58,0.35); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 30px;
+  border: 1.5px solid var(--gold);
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 4px;
+  transition: var(--transition);
+  background: transparent;
+}
+.btn-outline:hover { background: rgba(201,151,58,0.1); transform: translateY(-2px); }
+
+/* ── Card base ── */
+.card {
+  background: var(--navy-mid);
+  border: 1px solid rgba(201,151,58,0.15);
+  border-radius: var(--radius);
+  padding: 28px;
+  transition: var(--transition);
+}
+.card:hover { border-color: rgba(201,151,58,0.4); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
+
+/* ── Fade-in animation ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.animate-fadeup { animation: fadeUp 0.7s ease both; }
+.animate-fadein { animation: fadeIn 0.7s ease both; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .section { padding: 60px 0; }
+  .container, .container-wide { padding: 0 20px; }
+}
